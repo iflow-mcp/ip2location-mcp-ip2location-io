@@ -32,7 +32,7 @@ async def make_request(url: str, params: dict[str, str]) -> dict[str, Any] | Non
 async def get_geolocation(ip: str) -> Dict[str, Any] | str:
     """
     Fetch geolocation for the given IP address.
-    
+
     It helps users to retrieve detailed information such as country, region, city, latitude, longitude, ZIP code, time zone, ASN, and proxy information for any IPv4 or IPv6 address
 
     Args:
@@ -40,25 +40,25 @@ async def get_geolocation(ip: str) -> Dict[str, Any] | str:
 
     Returns:
         A JSON string result includes:
-        
+
         Location & Geography:
         Country, region, district, city, ZIP code, latitude & longitude, time zone.
-        
+
         Network & Connectivity
         ASN (Autonomous System Number), ISP (Internet Service Provider), domain, net speed, IDD code, area code, address type, usage type.
-        
+
         Mobile Information
         MNC (Mobile Network Code), MCC (Mobile Country Code), Mobile Brand.
-        
+
         Currency & Language
         currency code, currency name, currency symbol, language code, language name.
-        
+
         Proxy & Security
         proxy type, last seen, threat level/type, proxy provider, fraud score.
-        
+
         Others
         IAB category, weather, elevation, population and more.
-        
+
         Note that some information may only available in paid plan. Learn more on this in https://www.ip2location.io/pricing.
     """
     params = {"ip": ip}
@@ -74,4 +74,8 @@ async def get_geolocation(ip: str) -> Dict[str, Any] | str:
     return geolocation_result
 
 if __name__ == "__main__":
+    mcp.run(transport='stdio')
+
+def main():
+    """Entry point for the server when installed as a package."""
     mcp.run(transport='stdio')
